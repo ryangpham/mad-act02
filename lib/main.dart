@@ -13,7 +13,7 @@ class RunMyApp extends StatefulWidget {
 
 class _RunMyAppState extends State<RunMyApp> {
   // Variable to manage the current theme mode
-  ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.light;
 
   // Method to toggle the theme
   void changeTheme(ThemeMode themeMode) {
@@ -24,18 +24,34 @@ class _RunMyAppState extends State<RunMyApp> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = _themeMode == ThemeMode.dark;
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Theme Demo',
-      
-      // TODO: Customize these themes further if desired
+
       theme: ThemeData(
+        brightness: Brightness.light,
         primarySwatch: Colors.blueGrey,
-        scaffoldBackgroundColor: Colors.grey[200], // Light mode background
+        scaffoldBackgroundColor: Colors.grey[200],
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(fontSize: 18),
+          bodyMedium: TextStyle(fontSize: 16),
+        ),
       ),
-      darkTheme: ThemeData.dark(), // Dark mode configuration
-      
-      themeMode: _themeMode, // Connects the state to the app
+
+      // Dark theme (customized so it looks consistent)
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        primarySwatch: Colors.blueGrey,
+        scaffoldBackgroundColor: Colors.black,
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(fontSize: 18),
+          bodyMedium: TextStyle(fontSize: 16),
+        ),
+      ),
+
+      themeMode: _themeMode,
 
       home: Scaffold(
         appBar: AppBar(
@@ -46,43 +62,54 @@ class _RunMyAppState extends State<RunMyApp> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // PART 1 TASK: Container and Text
-              Container(
-                width: 300,
-                height: 200,
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 500),
+                width: 250,
+                height: 250,
                 margin: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  // Use a ternary operator to check theme brightness
-                  color: Theme.of(context).brightness == Brightness.dark 
-                      ? Colors.white 
-                      : Colors.grey,
-                  borderRadius: BorderRadius.circular(20),
-                ),
                 alignment: Alignment.center,
-                child: const Text(
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.white : Colors.grey,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.15),
+                      blurRadius: 10,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Text(
                   'Mobile App Development Testing',
-                  style: TextStyle(fontSize: 18, color: Colors.black),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: isDark ? Colors.black : Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
                   textAlign: TextAlign.center,
                 ),
               ),
               
               const SizedBox(height: 20),
-              
-              const Text('Choose the Theme:', style: TextStyle(fontSize: 16)),
-              
+              Text(
+                'Choose the Theme:', 
+                style: Theme.of(context).textTheme.bodyMedium
+              ),
               const SizedBox(height: 10),
 
               // PART 1 TASK: Controls
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ElevatedButton(
-                    onPressed: () => changeTheme(ThemeMode.light),
-                    child: const Text('Light Theme'),
+                  Icon(isDark ? Icons.nightlight_round : Icons.wb_sunny),
+                  const SizedBox(width: 10),
+                  Switch(
+                    value: isDark,
+                    onChanged: (bool makeDark) {
+                      changeTheme(makeDark ? ThemeMode.dark : ThemeMode.light);
+                    },
                   ),
-                  ElevatedButton(
-                    onPressed: () => changeTheme(ThemeMode.dark),
-                    child: const Text('Dark Theme'),
-                  ),
+                  const SizedBox(width: 10),
+                  Text(isDark ? 'Dark' : 'Light'),
                 ],
               ),
             ],
@@ -92,4 +119,3 @@ class _RunMyAppState extends State<RunMyApp> {
     );
   }
 }
-        
