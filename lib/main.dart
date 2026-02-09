@@ -58,63 +58,113 @@ class _RunMyAppState extends State<RunMyApp> {
           title: const Text('Theme Demo'),
         ),
         body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // PART 1 TASK: Container and Text
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 500),
-                width: 250,
-                height: 250,
-                margin: const EdgeInsets.all(20),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: isDark ? Colors.white : Colors.grey,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.15),
-                      blurRadius: 10,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Text(
-                  'Mobile App Development Testing',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: isDark ? Colors.black : Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              
-              const SizedBox(height: 20),
-              Text(
-                'Choose the Theme:', 
-                style: Theme.of(context).textTheme.bodyMedium
-              ),
-              const SizedBox(height: 10),
-
-              // PART 1 TASK: Controls
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(isDark ? Icons.nightlight_round : Icons.wb_sunny),
-                  const SizedBox(width: 10),
-                  Switch(
-                    value: isDark,
-                    onChanged: (bool makeDark) {
-                      changeTheme(makeDark ? ThemeMode.dark : ThemeMode.light);
-                    },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 500),
+              width: 320,
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? Colors.white
+                    : Colors.grey[300],
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.15),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
                   ),
-                  const SizedBox(width: 10),
-                  Text(isDark ? 'Dark' : 'Light'),
                 ],
               ),
-            ],
-          ),
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.phone_android,
+                    size: 48,
+                    color: Colors.black,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Mobile App Development\nTesting',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.black : Colors.black87,
+                        ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Demonstrating theme switching\nwith smooth animations',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: isDark ? Colors.black54 : Colors.black54,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            Container(
+              width: 320,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: isDark ? Colors.grey[900] : Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 15,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    'Theme Settings',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: isDark ? Colors.white : Colors.black,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.wb_sunny,
+                        color: isDark ? Colors.grey : Colors.amber,
+                      ),
+                      const SizedBox(width: 10),
+                      Switch(
+                        value: isDark,
+                        onChanged: (bool makeDark) {
+                          changeTheme(
+                            makeDark ? ThemeMode.dark : ThemeMode.light,
+                          );
+                        },
+                      ),
+                      const SizedBox(width: 10),
+                      Icon(
+                        Icons.nightlight_round,
+                        color: isDark ? Colors.amber : Colors.grey,
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 6),
+                  Text(isDark ? 'Dark Mode' : 'Light Mode'),
+                ],
+              ),
+            ),
+          ],
         ),
+      ),
       ),
     );
   }
